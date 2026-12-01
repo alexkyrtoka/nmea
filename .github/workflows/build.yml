@@ -1,0 +1,21 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller pyserial
+      - run: pyinstaller --onefile --windowed --name NMEA_Tools nmea_tools.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NMEA_Tools
+          path: dist/NMEA_Tools.exe
